@@ -977,7 +977,7 @@ def generate_report(
       {body}
     </main>
     <footer>
-      <span>EDA Wizard v0.1.0</span>
+      <span>EDA Wizard v0.1.1</span>
       <span>Generated {now}</span>
     </footer>
   </div>

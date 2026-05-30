@@ -14,7 +14,7 @@ Output:
 
 from .core import eda
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __author__ = "SMFRafin"
 __license__ = "MIT"
 __all__ = ["eda"]
