@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eda-wizard"
+version = "0.1.0"
+description = "Zero-config automated EDA: pass any folder, get charts, stats, and a full HTML report."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "eda-wizard Contributors" }]
+keywords = ["eda", "exploratory-data-analysis", "data-science", "automation",
+            "visualization", "pandas", "csv", "video", "audio", "machine-learning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+requires-python = ">=3.9"
+
+# ── Core deps (always installed) ─────────────────────────────────────────────
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "matplotlib>=3.6",
+    "seaborn>=0.12",
+    "openpyxl>=3.0",          # .xlsx read/write
+    "xlrd>=2.0",              # .xls (legacy Excel)
+    "pyarrow>=10.0",          # parquet + feather
+]
+
+[project.optional-dependencies]
+# ── Media support ─────────────────────────────────────────────────────────────
+video  = ["opencv-python-headless>=4.7"]
+audio  = ["mutagen>=1.46"]
+image  = ["Pillow>=9.0"]
+media  = ["opencv-python-headless>=4.7", "mutagen>=1.46", "Pillow>=9.0"]
+
+# ── Full install (core + all media) ───────────────────────────────────────────
+full   = ["eda-wizard[media]"]
+
+# ── Dev / test ────────────────────────────────────────────────────────────────
+dev    = [
+    "pytest>=7",
+    "pytest-cov",
+    "ruff",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage    = "https://github.com/SMFRafin/eda-wizard"
+Repository  = "https://github.com/SMFRafin/eda-wizard"
+"Bug Tracker" = "https://github.com/SMFRafin/eda-wizard/issues"
+
+[project.scripts]
+edawizard = "edawizard.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["edawizard*"]
+
+[tool.setuptools.package-data]
+edawizard = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

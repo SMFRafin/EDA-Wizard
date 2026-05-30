@@ -1,0 +1,5 @@
+dist/
+eda_wizard.egg-info/
+__pycache__/
+*.egg
+MANIFEST.in 
